@@ -21,29 +21,36 @@ graph TD
 
 ## 2. 技术栈描述
 
-- **前端框架**: Next.js@14 + React@18
-- **初始化工具**: create-next-app
-- **样式方案**: Tailwind CSS@3 + PostCSS
-- **UI组件**: shadcn/ui + Radix UI
-- **状态管理**: React Context + SWR
-- **内容渲染**: react-markdown + react-syntax-highlighter
-- **后端服务**: Supabase (数据库 + 认证 + 存储)
-- **部署平台**: Vercel (与Next.js最佳集成)
+* **前端框架**: Next.js\@14 + React\@18
+
+* **初始化工具**: create-next-app
+
+* **样式方案**: Tailwind CSS\@3 + PostCSS
+
+* **UI组件**: shadcn/ui + Radix UI
+
+* **状态管理**: React Context + SWR
+
+* **内容渲染**: react-markdown + react-syntax-highlighter
+
+* **后端服务**: Supabase (数据库 + 认证 + 存储)
+
+* **部署平台**: Vercel (与Next.js最佳集成)
 
 ## 3. 路由定义
 
-| 路由 | 用途 |
-|------|------|
-| / | 首页，展示文章列表和个人简介 |
-| /blog/[slug] | 文章详情页，展示完整内容 |
-| /category/[slug] | 分类页面，按技术栈筛选文章 |
-| /about | 关于页面，展示个人信息 |
-| /admin | 管理后台入口 |
-| /admin/login | 管理员登录页面 |
-| /admin/dashboard | 管理后台主面板 |
-| /admin/posts | 文章管理列表 |
-| /admin/posts/new | 新建文章页面 |
-| /admin/posts/[id]/edit | 编辑文章页面 |
+| 路由                      | 用途             |
+| ----------------------- | -------------- |
+| /                       | 首页，展示文章列表和个人简介 |
+| /blog/\[slug]           | 文章详情页，展示完整内容   |
+| /category/\[slug]       | 分类页面，按技术栈筛选文章  |
+| /about                  | 关于页面，展示个人信息    |
+| /admin                  | 管理后台入口         |
+| /admin/login            | 管理员登录页面        |
+| /admin/dashboard        | 管理后台主面板        |
+| /admin/posts            | 文章管理列表         |
+| /admin/posts/new        | 新建文章页面         |
+| /admin/posts/\[id]/edit | 编辑文章页面         |
 
 ## 4. 数据模型
 
@@ -91,6 +98,7 @@ erDiagram
 ### 4.2 数据定义语言
 
 文章表 (posts)
+
 ```sql
 -- 创建文章表
 CREATE TABLE posts (
@@ -117,6 +125,7 @@ GRANT ALL ON posts TO authenticated;
 ```
 
 分类表 (categories)
+
 ```sql
 -- 创建分类表
 CREATE TABLE categories (
@@ -133,6 +142,7 @@ GRANT ALL ON categories TO authenticated;
 ```
 
 标签表 (tags)
+
 ```sql
 -- 创建标签表
 CREATE TABLE tags (
@@ -147,7 +157,8 @@ GRANT SELECT ON tags TO anon;
 GRANT ALL ON tags TO authenticated;
 ```
 
-文章标签关联表 (post_tags)
+文章标签关联表 (post\_tags)
+
 ```sql
 -- 创建关联表
 CREATE TABLE post_tags (
@@ -164,6 +175,7 @@ GRANT ALL ON post_tags TO authenticated;
 ### 4.3 存储策略
 
 文章封面图存储策略：
+
 ```sql
 -- 创建存储桶
 INSERT INTO storage.buckets (id, name, public) VALUES ('blog-covers', 'blog-covers', true);
@@ -179,9 +191,11 @@ CREATE POLICY "Authenticated users can upload" ON storage.objects
 
 ## 5. 性能优化策略
 
-- **静态生成**: 使用Next.js的静态生成功能，文章页面在构建时预渲染
-- **增量静态再生**: 配置revalidate，文章内容更新后自动重新生成页面
-- **图片优化**: 使用Next.js Image组件，自动优化图片大小和格式
-- **代码分割**: 路由级别的代码分割，减少首屏加载时间
-- **缓存策略**: 使用SWR进行数据缓存，减少不必要的API调用
-- **SEO优化**: 自动生成sitemap.xml和robots.txt，支持自定义meta标签
+1. **静态生成**: 使用Next.js的静态生成功能，文章页面在构建时预渲染
+2. **增量静态再生**: 配置revalidate，文章内容更新后自动重新生成页面
+3. **图片优化**: 使用Next.js Image组件，自动优化图片大小和格式
+
+* **代码分割**: 路由级别的代码分割，减少首屏加载时间
+* **缓存策略**: 使用SWR进行数据缓存，减少不必要的API调用
+* **SEO优化**: 自动生成sitemap.xml和robots.txt，支持自定义meta标签
+
