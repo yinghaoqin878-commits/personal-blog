@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -151,7 +152,7 @@ export function PostEditor({ post = null }: { post?: any }) {
                   <div className="prose prose-slate max-w-none">
                     <ReactMarkdown
                       components={{
-                        code({ node, inline, className, children, ...props }: any) {
+                        code({ inline, className, children, ...props }: any) {
                           const match = /language-(\w+)/.exec(className || "");
                           return !inline && match ? (
                             <SyntaxHighlighter
@@ -204,6 +205,7 @@ export function PostEditor({ post = null }: { post?: any }) {
                 />
                 {coverImage && (
                   <div className="mt-2 rounded-md overflow-hidden h-32 border">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={coverImage} alt="封面预览" className="w-full h-full object-cover" />
                   </div>
                 )}

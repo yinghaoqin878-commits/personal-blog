@@ -1,5 +1,4 @@
 import { Github, Twitter, Mail, MapPin, Briefcase, GraduationCap } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function AboutPage() {
@@ -66,9 +65,9 @@ export default function AboutPage() {
                 你好！我是 QYH，一名热爱技术的全栈开发者。我对 Web 开发、系统架构和开源技术充满热情。
               </p>
               <p>
-                在这个博客中，我会分享我在开发过程中遇到的问题、学习到的新知识以及对技术的一些思考。
-                我坚信"教是最好的学"，通过输出技术文章不仅能帮助他人，也能加深自己对技术的理解。
-              </p>
+                  在这个博客中，我会分享我在开发过程中遇到的问题、学习到的新知识以及对技术的一些思考。
+                  我坚信&quot;教是最好的学&quot;，通过输出技术文章不仅能帮助他人，也能加深自己对技术的理解。
+                </p>
               <p>
                 除了编程，我还喜欢阅读、摄影和徒步。如果你对我的文章感兴趣，或者有任何问题，欢迎通过邮件与我联系。
               </p>

@@ -5,18 +5,20 @@ import { zhCN } from "date-fns/locale";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase-server";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 // This forces Next.js to dynamically render this page on each request
 export const dynamic = 'force-dynamic';
 
-export default async function CategoryPage({ params }: { params: { slug: string } }) {
+export default async function CategoryPage({ params }: { params: any }) {
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
   const supabase = createClient();
   
   // Fetch category
   const { data: category } = await supabase
     .from('categories')
     .select('*')
-    .eq('slug', params.slug)
+    .eq('slug', slug)
     .single();
 
   if (!category) {
@@ -41,7 +43,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
   // Filter posts that have tags matching the category slug as a workaround
   // or just show all for demo if no direct relation exists yet
   const filteredPosts = posts?.filter(post => 
-    post.post_tags?.some((pt: any) => pt.tags.slug === params.slug)
+    post.post_tags?.some((pt: { tags: { slug: string } }) => pt.tags.slug === slug)
   ) || posts;
 
   return (
@@ -69,6 +71,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
               <Card className="hover:shadow-md transition-all duration-200 border-border/50 hover:border-blue-200 group flex flex-col sm:flex-row overflow-hidden">
                 {post.cover_image && (
                   <div className="w-full sm:w-48 h-48 sm:h-auto shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img 
                       src={post.cover_image} 
                       alt={post.title} 
@@ -93,11 +96,11 @@ export default async function CategoryPage({ params }: { params: { slug: string 
                     </CardDescription>
                   </CardContent>
                   <CardFooter className="flex flex-wrap gap-2 pt-0">
-                    {post.post_tags?.map((pt: any) => (
-                      <Badge key={pt.tags.slug} variant="secondary" className="text-xs">
-                        {pt.tags.name}
-                      </Badge>
-                    ))}
+                    {post.post_tags?.map((pt: { tags: { name: string, slug: string } }) => (
+                          <Badge key={pt.tags.slug} variant="secondary" className="text-xs">
+                            {pt.tags.name}
+                          </Badge>
+                        ))}
                   </CardFooter>
                 </div>
               </Card>

@@ -6,18 +6,21 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import { Calendar, Clock, Tag } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from "@/lib/supabase-server";
 
 // This forces Next.js to dynamically render this page on each request
 export const dynamic = 'force-dynamic';
 
-export default async function BlogPost({ params }: { params: { slug: string } }) {
+export default async function BlogPost({ params }: { params: { slug: string | string[] } }) {
   const supabase = createClient();
   
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+
   const { data: post } = await supabase
     .from('posts')
     .select('*, post_tags(tags(name, slug))')
-    .eq('slug', params.slug)
+    .eq('slug', slug)
     .eq('published', true)
     .single();
 
@@ -64,6 +67,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
         {post.cover_image && (
           <div className="mb-10 rounded-lg overflow-hidden border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img 
               src={post.cover_image} 
               alt={post.title} 
@@ -75,7 +79,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
         <div className="prose prose-slate md:prose-lg max-w-none">
           <ReactMarkdown
             components={{
-              code({ node, inline, className, children, ...props }: any) {
+              code({ inline, className, children, ...props }: any) {
                 const match = /language-(\w+)/.exec(className || "");
                 return !inline && match ? (
                   <SyntaxHighlighter
@@ -95,6 +99,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               },
               img({ src, alt }) {
                 return (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={src}
                     alt={alt}

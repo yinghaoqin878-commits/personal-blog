@@ -6,9 +6,9 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <h3 className="text-lg font-semibold text-blue-800 mb-4">QYH's Blog</h3>
-            <p className="text-sm text-muted-foreground max-w-xs">
-              分享技术，记录生活。专注于全栈开发、系统架构与编程思考。
+            <h3 className="text-lg font-semibold text-blue-800 mb-4">My Blog</h3>
+            <p className="mt-4 text-sm text-muted-foreground">
+              探索技术，分享知识。这是我的个人技术博客。
             </p>
           </div>
           <div>
@@ -53,7 +53,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} QYH's Blog. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} My Blog. All rights reserved.</p>
         </div>
       </div>
     </footer>

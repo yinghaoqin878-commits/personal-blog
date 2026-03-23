@@ -4,6 +4,7 @@ import { zhCN } from "date-fns/locale";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+/* eslint-disable @next/next/no-img-element */
 import { Github, Twitter, MapPin, Briefcase } from "lucide-react";
 import { createClient } from "@/lib/supabase-server";
 
@@ -43,6 +44,7 @@ export default async function Home() {
                   <Card className="hover:shadow-md transition-all duration-200 border-border/50 hover:border-blue-200 group">
                     {post.cover_image && (
                       <div className="w-full h-48 sm:h-64 overflow-hidden rounded-t-lg">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img 
                           src={post.cover_image} 
                           alt={post.title} 
@@ -66,7 +68,7 @@ export default async function Home() {
                       </CardDescription>
                     </CardContent>
                     <CardFooter className="flex flex-wrap gap-2">
-                      {post.post_tags?.map((pt: any) => (
+                      {post.post_tags?.map((pt: { tags: { name: string, slug: string } }) => (
                         <Badge key={pt.tags.slug} variant="secondary" className="hover:bg-blue-100">
                           {pt.tags.name}
                         </Badge>
@@ -90,9 +92,9 @@ export default async function Home() {
             <CardContent className="pt-6">
               <div className="flex flex-col items-center text-center space-y-4">
                 <Avatar className="h-24 w-24 border-4 border-white shadow-sm">
-                  <AvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
-                  <AvatarFallback>QYH</AvatarFallback>
-                </Avatar>
+                    <AvatarImage src="https://github.com/shadcn.png" alt="Avatar" />
+                    <AvatarFallback>QYH</AvatarFallback>
+                  </Avatar>
                 <div>
                   <h3 className="text-xl font-bold">QYH</h3>
                   <p className="text-sm text-muted-foreground mt-1">全栈开发者 / 技术博主</p>
